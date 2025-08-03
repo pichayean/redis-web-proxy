@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7
+    container_name: redis
+    ports:
+      - "6379:6379"
+
+  redis-proxy:
+    build: .
+    container_name: redis-proxy
+    ports:
+      - "8080:8080" # TCP proxy
+      - "8081:8081" # HTTP API
+    depends_on:
+      - redis
